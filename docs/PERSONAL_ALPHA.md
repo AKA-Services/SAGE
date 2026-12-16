@@ -2,6 +2,8 @@
 
 Start with a single deliverable: a fresh worker can turn a reviewed project packet into a source-linked brief, find the authorization decision, and reconstruct the result after restart. The personal control plane lives in `apps/personal/`. GPS / MOHID retains its Package A workstream, frozen specifications and PostgreSQL roadmap. Its next open issue is [E02](https://github.com/ak23bar/SAGE/issues/3).
 
+The [governed submission runbook](PERSONAL_GOVERNED.md) covers the offline worker contract, exact-action approval, and Linux isolation fixture. The original commands below remain the SEEM v1 cross-repo smoke and operator workflow.
+
 ## Run the sprint
 
 Use sibling checkouts named SAGE and SEEM. From SAGE on Windows, bootstrap Python 3.12 using the commands below. On macOS/Linux use `.venv/bin/python`. The SDK extra is needed only for Claude proposals and its adapter tests.
