@@ -183,11 +183,7 @@ class GovernedTest(unittest.TestCase):
             "    print(json.dumps(request))\n",
             encoding="utf-8",
         )
-        command = [
-            "unshare",
-            "--user",
-            "--map-root-user",
-            "--net",
+        sandbox = [
             "bwrap",
             "--unshare-pid",
             "--unshare-ipc",
@@ -223,25 +219,27 @@ class GovernedTest(unittest.TestCase):
             str(marker),
             os.readlink("/proc/self/ns/net"),
         ]
-        result = subprocess.run(
-            command,
-            input=json.dumps({"packet_sha256": digest(canonical(packet()))}).encode(),
-            capture_output=True,
-            env={**os.environ, "SAGE_FIXTURE_CREDENTIAL": "synthetic"},
-            timeout=15,
-        )
+        request = json.dumps({"packet_sha256": digest(canonical(packet()))}).encode()
+        run = {
+            "capture_output": True,
+            "env": {"PATH": os.defpath, "SAGE_FIXTURE_CREDENTIAL": "synthetic"},
+            "timeout": 15,
+        }
+        command = ["unshare", "--user", "--map-root-user", "--net", *sandbox]
+        result = subprocess.run(command, input=request, **run)
         if result.returncode and result.stderr.strip() in {
             b"unshare: unshare failed: Operation not permitted",
             b"unshare: write failed /proc/self/uid_map: Operation not permitted",
-            b"bwrap: Creating new namespace failed: Operation not permitted",
         }:
-            self.skipTest(result.stderr.decode().strip())
-        result.check_returncode()
+            # A host can permit Bubblewrap to create namespaces while blocking unshare.
+            command = [sandbox[0], "--unshare-user", "--unshare-net", *sandbox[1:]]
+            result = subprocess.run(command, input=request, **run)
+        self.assertEqual(result.returncode, 0, result.stderr.decode().strip())
         self.assertEqual(json.loads(result.stdout), action())
         pending = json.loads(self.cli(*submission, proposal=result.stdout).stdout)
         self.assertEqual(pending["state"], "awaiting-approval")
         self.assertEqual([event["event"] for event in pending["events"]], ["ask"])
-        changed = subprocess.run(command, input=b'{"approve":true}', capture_output=True, check=True, timeout=15)
+        changed = subprocess.run(command, input=b'{"approve":true}', check=True, **run)
         with self.assertRaises(subprocess.CalledProcessError) as rejected:
             self.cli(*submission, proposal=changed.stdout)
         self.assertEqual(rejected.exception.returncode, 1)
