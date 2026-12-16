@@ -161,8 +161,7 @@ class GovernedTest(unittest.TestCase):
         marker = self.root / "fixture-credential"
         marker.write_text("synthetic credential", encoding="utf-8")
         submission = ("submit", evidence, "--worker", "fixture-worker", "--task", "fixture-task")
-        payload = json.dumps(action()).encode()
-        pending = json.loads(self.cli(*submission, proposal=payload).stdout)
+        self.assertEqual(self.submit(action("preview", "read-sources", "reviewed-packet"))["state"], "verified")
         worker = self.root / "worker.py"
         worker.write_text(
             "import json, os, sys\n"
@@ -231,13 +230,17 @@ class GovernedTest(unittest.TestCase):
             env={**os.environ, "SAGE_FIXTURE_CREDENTIAL": "synthetic"},
             timeout=15,
         )
-        if result.returncode and (
-            b"unshare failed: Operation not permitted" in result.stderr or b"creating new namespace" in result.stderr
-        ):
+        if result.returncode and result.stderr.strip() in {
+            b"unshare: unshare failed: Operation not permitted",
+            b"unshare: write failed /proc/self/uid_map: Operation not permitted",
+            b"bwrap: Creating new namespace failed: Operation not permitted",
+        }:
             self.skipTest(result.stderr.decode().strip())
         result.check_returncode()
         self.assertEqual(json.loads(result.stdout), action())
-        self.assertEqual(json.loads(self.cli(*submission, proposal=result.stdout).stdout), pending)
+        pending = json.loads(self.cli(*submission, proposal=result.stdout).stdout)
+        self.assertEqual(pending["state"], "awaiting-approval")
+        self.assertEqual([event["event"] for event in pending["events"]], ["ask"])
         changed = subprocess.run(command, input=b'{"approve":true}', capture_output=True, check=True, timeout=15)
         with self.assertRaises(subprocess.CalledProcessError) as rejected:
             self.cli(*submission, proposal=changed.stdout)
