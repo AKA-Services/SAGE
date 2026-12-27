@@ -14,6 +14,8 @@ uv pip install --python .venv/Scripts/python.exe -e .
 
 The smoke test compiles a packet, requests approval, records a brief in a disposable SQLite database, and verifies that a fresh SEEM process can recover the run ID. It runs offline after setup. For a persistent local run or a live Claude proposal, follow the [personal alpha runbook](docs/PERSONAL_ALPHA.md). For a Claude Code session, start with [the repository instructions](CLAUDE.md).
 
+A separate [SYNTHETIC governed-loop proof](docs/SYNTHETIC_GOVERNED_LOOP.md) runs a fictional ticket through lease binding, allow/ask/deny, evidence-bound completion, and deterministic rejection of a fabricated completion claim. That demonstration is not live production autonomy.
+
 ## GPS / MOHID support application
 
 A governed support automation platform that converts approved organizational knowledge into evidence-backed support

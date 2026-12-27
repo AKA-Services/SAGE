@@ -94,6 +94,8 @@ The operator ledger pins each observed session and call to one governed action. 
 
 The SYNTHETIC three-session visibility prototype for non-Codex harnesses is documented in [PERSONAL_GAGE_VISIBILITY.md](PERSONAL_GAGE_VISIBILITY.md). It uses Gage-shaped fixture projections only and does not widen this 0.8.0 Codex envelope.
 
+The [SYNTHETIC governed-loop proof](SYNTHETIC_GOVERNED_LOOP.md) binds a fictional ticket, scoped principal and lease to this kernel, then rejects a fabricated completion claim when the observation shows a failed tool call, missing evidence or a hash mismatch. That proof is a fixture demonstration, not live production autonomy.
+
 ## T3 interfaces and ownership
 
 | Surface | Reusable T3 interface | SAGE responsibility |
