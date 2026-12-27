@@ -1,6 +1,6 @@
 # SAGE personal alpha | Claude Code pickup
 
-Start with a single deliverable: a fresh worker can turn a reviewed project packet into a source-linked brief, find the authorization decision, and reconstruct the result after restart. The personal control plane lives in `apps/personal/`. GPS / MOHID retains its Package A workstream, frozen specifications and PostgreSQL roadmap. Its next open issue is [E02](https://github.com/ak23bar/SAGE/issues/3).
+Start with a single deliverable: a fresh worker can turn a reviewed project packet into a source-linked brief, find the authorization decision, and reconstruct the result after restart. The personal control plane lives in `apps/personal/`. GPS / MOHID retains its Package A workstream, frozen specifications and PostgreSQL roadmap. Its next open issue is [E02](https://github.com/AKA-Services/SAGE/issues/3).
 
 The [governed submission runbook](PERSONAL_GOVERNED.md) covers the offline worker contract, exact-action approval, and Linux isolation fixture. The original commands below remain the SEEM v1 cross-repo smoke and operator workflow.
 

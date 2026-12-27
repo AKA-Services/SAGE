@@ -6,14 +6,17 @@
 
 ## Current resumption state
 
-Reconciled with GitHub on November 21, 2026. Scope here is the GPS / MOHID workstream. See [the personal alpha](PERSONAL_ALPHA.md) for the SAGE and SEEM sprint.
+Reconciled with GitHub on December 27, 2026. GPS / MOHID Package A remains the support-product workstream. The personal SAGE control plane is a separate accepted baseline on the same `main`. See [the personal alpha](PERSONAL_ALPHA.md), [the governed submission runbook](PERSONAL_GOVERNED.md), and [the AK-01 interface freeze](INTERFACE_FREEZE_AK01.md).
 
 | Field | Evidence |
 | --- | --- |
-| Last merged baseline | [PR #6](https://github.com/ak23bar/SAGE/pull/6) merged into main at `3b8e816`. [E01 #2](https://github.com/ak23bar/SAGE/issues/2) is closed. |
-| Next Package A issue | [E02 #3](https://github.com/ak23bar/SAGE/issues/3) is open. Deliver PostgreSQL persistence for cases, immutable runs and ordered audit with idempotent intake and concurrency checks. |
-| Following issue | [E03 #4](https://github.com/ak23bar/SAGE/issues/4) is open. Corpus publication depends on E02 and approved source fixtures. |
-| Implementation and review | Claude Code implements the bounded E02 issue. Codex reviews. Akbar decides merge. Select an E02 branch when starting that issue. |
+| Last merged baseline | [PR #8](https://github.com/AKA-Services/SAGE/pull/8) merged into `main` at `64c85bc` (`64c85bcb71bf146e61903f704e94308708a9ebc4`). That merge added personal governed execution and the pinned Gage 0.8.0 evidence envelope. [GitHub Actions run 49773694769](https://github.com/AKA-Services/SAGE/actions/runs/49773694769) passed `clean-bootstrap`, `quality`, and `secrets` on that commit. |
+| GPS E01 baseline | [PR #6](https://github.com/AKA-Services/SAGE/pull/6) remains the accepted GPS / MOHID E01 merge at `3b8e816`. [E01 #2](https://github.com/AKA-Services/SAGE/issues/2) is closed. Later personal-alpha merges did not implement E02 persistence or E03 compilation. |
+| Next Package A issue | [E02 #3](https://github.com/AKA-Services/SAGE/issues/3) is open. Deliver PostgreSQL persistence for cases, immutable runs and ordered audit with idempotent intake and concurrency checks. |
+| Following issue | [E03 #4](https://github.com/AKA-Services/SAGE/issues/4) is open. Corpus publication depends on E02 and approved source fixtures. |
+| Personal SAGE baseline | [PR #7](https://github.com/AKA-Services/SAGE/pull/7) bootstrapped the personal control plane. [PR #8](https://github.com/AKA-Services/SAGE/pull/8) accepted `personal.policy.v1`, `personal.governed.v1`, `sage.action.v1`, `sage.governed-receipt.v1`, and `sage.gage-evidence.v1` (Gage 0.8.0). |
+| Open AK wave | [AK-01 #9](https://github.com/AKA-Services/SAGE/issues/9) through AK-12 remain open. Synthetic prototype PRs [#17](https://github.com/AKA-Services/SAGE/pull/17), [#18](https://github.com/AKA-Services/SAGE/pull/18), [#19](https://github.com/AKA-Services/SAGE/pull/19), and [#20](https://github.com/AKA-Services/SAGE/pull/20) are open against `main` @ `64c85bc` and await the human merge gate. Those PRs are pending changes, not accepted baseline. |
+| Implementation and review | Claude Code implements the bounded E02 issue. Codex reviews. Akbar decides merge. Select an E02 branch when starting that issue. Personal AK repairs require a subsequent authorized assignment after AK-01. |
 | Checks | GitHub Actions on the relevant PR is authoritative. Local personal-alpha tests exercise a separate workstream. |
 
 ## Client-gated dependencies
