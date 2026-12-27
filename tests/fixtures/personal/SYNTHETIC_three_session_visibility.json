@@ -1,0 +1,81 @@
+{
+  "schema": "sage.synthetic-gage-visibility.v1",
+  "label": "SYNTHETIC",
+  "live_host_observation": false,
+  "observation_source": "gage-upstream-projection",
+  "notes": "SYNTHETIC disposable fixture for three non-Codex harness sessions. Not a live host observation, not employer history, and not a Gage binary export.",
+  "pinned_gage": {
+    "gage_version": "0.8.0",
+    "gage_release_commit": "e9973b3db0f64ef346df502bbe807bbd6b4e0cca",
+    "gage_archive_sha256": "c0e33718a97076ae146e4d14dac769cafda28a152106239c64c886ed09ec85f0",
+    "driver_in_sage_v1_envelope": "codex"
+  },
+  "sessions": [
+    {
+      "label": "SYNTHETIC",
+      "harness": "claude-code",
+      "session_id": "synthetic-claude-session-001",
+      "scope": "personal-synthetic",
+      "tags": ["SYNTHETIC", "personal"],
+      "provenance": "verified",
+      "claim": "complete",
+      "gage_version": "0.8.0",
+      "record_schema": "gage-0.8.0-tool-use-projection",
+      "observation": {
+        "session_id": "synthetic-claude-session-001",
+        "id": "synthetic-tool-call-claude-1",
+        "tool_call_id": "synthetic-tool-call-claude-1",
+        "native_id_field": "id",
+        "name": "Bash",
+        "timestamp": "2026-12-16T12:00:00Z",
+        "result_timestamp": "2026-12-16T12:00:01Z",
+        "is_error": false,
+        "output_sha256": "2ecae080f1bcc7043455ceed9a57f9e7c3146a87cde5b99011b40da0c9823aa5"
+      }
+    },
+    {
+      "label": "SYNTHETIC",
+      "harness": "grok-build",
+      "session_id": "synthetic-grok-session-002",
+      "scope": "personal-synthetic",
+      "tags": ["SYNTHETIC", "personal"],
+      "provenance": "verified",
+      "claim": "complete",
+      "gage_version": "0.8.0",
+      "record_schema": "gage-0.8.0-tool-use-projection",
+      "observation": {
+        "session_id": "synthetic-grok-session-002",
+        "id": "synthetic-tool-call-grok-1",
+        "tool_call_id": "synthetic-tool-call-grok-1",
+        "native_id_field": "id",
+        "name": "Shell",
+        "timestamp": "2026-12-16T12:01:00Z",
+        "result_timestamp": "2026-12-16T12:01:01Z",
+        "is_error": false,
+        "output_sha256": "2ecae080f1bcc7043455ceed9a57f9e7c3146a87cde5b99011b40da0c9823aa5"
+      }
+    },
+    {
+      "label": "SYNTHETIC",
+      "harness": "antigravity",
+      "session_id": "synthetic-antigravity-session-003",
+      "scope": "personal-synthetic",
+      "tags": ["SYNTHETIC", "personal"],
+      "provenance": "verified",
+      "claim": "complete",
+      "gage_version": "0.8.0",
+      "record_schema": "gage-0.8.0-tool-use-projection",
+      "observation": {
+        "session_id": "synthetic-antigravity-session-003",
+        "id": "synthetic-tool-call-antigravity-1",
+        "tool_call_id": "synthetic-tool-call-antigravity-1",
+        "native_id_field": "id",
+        "name": "run_command",
+        "timestamp": "2026-12-16T12:02:00Z",
+        "result_timestamp": "2026-12-16T12:02:01Z",
+        "is_error": false,
+        "output_sha256": "2ecae080f1bcc7043455ceed9a57f9e7c3146a87cde5b99011b40da0c9823aa5"
+      }
+    }
+  ]
+}
