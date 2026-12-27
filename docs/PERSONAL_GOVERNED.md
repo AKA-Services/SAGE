@@ -92,6 +92,8 @@ SAGE accepts completion only when the governed receipt still verifies, the obser
 
 The operator ledger pins each observed session and call to one governed action. Reimporting the same normalized observation is idempotent. A second distinct observation for the same binding records a conflict and blocks acceptance. Inspection reconstructs the evidence receipt from the governed result and the ordered, hash-checked evidence records. The stored import time makes replay stable across restarts. These records assess completion separately from the existing Allow, Ask and Deny decisions. The importer reads the bounded JSON file and makes no provider calls.
 
+The [SYNTHETIC governed-loop proof](SYNTHETIC_GOVERNED_LOOP.md) binds a fictional ticket, scoped principal and lease to this kernel, then rejects a fabricated completion claim when the observation shows a failed tool call, missing evidence or a hash mismatch. That proof is a fixture demonstration, not live production autonomy.
+
 ## T3 interfaces and ownership
 
 | Surface | Reusable T3 interface | SAGE responsibility |

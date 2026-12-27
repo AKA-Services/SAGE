@@ -1,0 +1,13 @@
+{
+  "schema": "seem.packet.v1",
+  "project": "sage-personal",
+  "profile": "synthetic-loop",
+  "notes": [
+    {
+      "id": "garden-goal",
+      "source": "fixture:northwind-garden",
+      "text": "Fictional Northwind community garden: water raised beds at dawn on Monday and Thursday.",
+      "sha256": "b8b61de1b3dc56336eea6a9e34b8eec06d3c00a355e28e1f4a527f0ce5a0a216"
+    }
+  ]
+}

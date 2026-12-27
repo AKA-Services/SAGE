@@ -1,0 +1,16 @@
+{
+  "schema": "sage.ticket.v1",
+  "ticket_ref": "synth-ticket-001",
+  "objective": "Produce a source-linked brief of the fictional Northwind garden watering notes.",
+  "reviewed_context_revision": "2b9cd555dca1df76f30a9bcc6978e422c4ef4d3a2d13db6c6b648500e7073e2f",
+  "allowed_scopes": ["preview", "save-brief"],
+  "time_bound_seconds": 3600,
+  "budget_bound": 8,
+  "dependencies": [],
+  "reviewer": "synth-reviewer",
+  "acceptance_checks": ["brief-matches-reviewed-packet", "evidence-digest-matches-brief"],
+  "correlation_id": "synth-corr-001",
+  "source_created_at": "2026-12-01T09:00:00Z",
+  "source_priority": "normal",
+  "routing_label": "garden-ops"
+}
