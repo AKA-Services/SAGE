@@ -1,0 +1,68 @@
+{
+  "description": "Synthetic fixture: one run stays actively executing across three successive manual checks with climbing token telemetry. No check should alert and no check may claim a launch or interruption.",
+  "checks": [
+    {
+      "schema": "sage.queue-monitor.status-check.v1",
+      "checked_at": "2026-01-06T10:00:00+00:00",
+      "snapshots": [
+        {
+          "schema": "sage.queue-monitor.run-snapshot.v1",
+          "run_id": "fixture-run-2",
+          "session_id": "fixture-session-2",
+          "harness": "claude-code",
+          "model": "claude-sonnet-5-6",
+          "provider": "anthropic",
+          "worktree": "/fixture/worktrees/fixture-run-2",
+          "state": "active",
+          "execution_limit": 3600,
+          "tokens_used": 2000,
+          "budget_remaining": "unknown"
+        }
+      ]
+    },
+    {
+      "schema": "sage.queue-monitor.status-check.v1",
+      "checked_at": "2026-01-06T10:05:00+00:00",
+      "snapshots": [
+        {
+          "schema": "sage.queue-monitor.run-snapshot.v1",
+          "run_id": "fixture-run-2",
+          "session_id": "fixture-session-2",
+          "harness": "claude-code",
+          "model": "claude-sonnet-5-6",
+          "provider": "anthropic",
+          "worktree": "/fixture/worktrees/fixture-run-2",
+          "state": "active",
+          "last_evidence_kind": "log_excerpt",
+          "last_evidence_ref": "fixture-log-line-204",
+          "last_evidence_at": "2026-01-06T10:04:30+00:00",
+          "execution_limit": 3600,
+          "tokens_used": 5400,
+          "budget_remaining": "unknown"
+        }
+      ]
+    },
+    {
+      "schema": "sage.queue-monitor.status-check.v1",
+      "checked_at": "2026-01-06T10:10:00+00:00",
+      "snapshots": [
+        {
+          "schema": "sage.queue-monitor.run-snapshot.v1",
+          "run_id": "fixture-run-2",
+          "session_id": "fixture-session-2",
+          "harness": "claude-code",
+          "model": "claude-sonnet-5-6",
+          "provider": "anthropic",
+          "worktree": "/fixture/worktrees/fixture-run-2",
+          "state": "active",
+          "last_evidence_kind": "log_excerpt",
+          "last_evidence_ref": "fixture-log-line-318",
+          "last_evidence_at": "2026-01-06T10:09:45+00:00",
+          "execution_limit": 3600,
+          "tokens_used": 9100,
+          "budget_remaining": "unknown"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "sage.route-eval.thresholds.v1",
+  "min_verified_pass_rate": 1.0,
+  "max_mean_elapsed_ms": 5000,
+  "min_trial_count": 3,
+  "max_cost_per_verified_success_usd": 0.1,
+  "max_intervention_count": 0
+}

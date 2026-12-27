@@ -1,0 +1,72 @@
+{
+  "description": "Synthetic fixture: one manual status check spanning four runs across four different harnesses, providers and models, exercising every RunState and the no-evidence-observed case.",
+  "checks": [
+    {
+      "schema": "sage.queue-monitor.status-check.v1",
+      "checked_at": "2026-01-10T15:00:00+00:00",
+      "snapshots": [
+        {
+          "schema": "sage.queue-monitor.run-snapshot.v1",
+          "run_id": "fixture-run-6",
+          "session_id": "fixture-session-6",
+          "harness": "codex-cli",
+          "model": "gpt-5.3",
+          "provider": "openai",
+          "worktree": "/fixture/worktrees/fixture-run-6",
+          "state": "idle",
+          "last_evidence_kind": "test_report",
+          "last_evidence_ref": "fixture-pytest-report-6",
+          "last_evidence_at": "2026-01-10T14:55:00+00:00",
+          "execution_limit": 1200,
+          "tokens_used": 4000,
+          "budget_remaining": 6000
+        },
+        {
+          "schema": "sage.queue-monitor.run-snapshot.v1",
+          "run_id": "fixture-run-7",
+          "session_id": "fixture-session-7",
+          "harness": "claude-code",
+          "model": "claude-sonnet-5-6",
+          "provider": "anthropic",
+          "worktree": "/fixture/worktrees/fixture-run-7",
+          "state": "active",
+          "last_evidence_kind": "artifact_file",
+          "last_evidence_ref": "fixture-artifact-7",
+          "last_evidence_at": "2026-01-10T14:59:00+00:00",
+          "execution_limit": "unknown",
+          "tokens_used": 18000,
+          "budget_remaining": "unknown"
+        },
+        {
+          "schema": "sage.queue-monitor.run-snapshot.v1",
+          "run_id": "fixture-run-8",
+          "session_id": "fixture-session-8",
+          "harness": "cursor-cloud",
+          "model": "composer-2.5",
+          "provider": "cursor",
+          "worktree": "/fixture/worktrees/fixture-run-8",
+          "state": "blocked",
+          "last_evidence_kind": "pull_request",
+          "last_evidence_ref": "fixture-pr-8-needs-review",
+          "last_evidence_at": "2026-01-10T14:45:00+00:00",
+          "execution_limit": 1800,
+          "tokens_used": 9000,
+          "budget_remaining": 1000
+        },
+        {
+          "schema": "sage.queue-monitor.run-snapshot.v1",
+          "run_id": "fixture-run-9",
+          "session_id": "fixture-session-9",
+          "harness": "grok-build",
+          "model": "grok-4.7",
+          "provider": "xai",
+          "worktree": "/fixture/worktrees/fixture-run-9",
+          "state": "idle",
+          "execution_limit": "unknown",
+          "tokens_used": "unknown",
+          "budget_remaining": "unknown"
+        }
+      ]
+    }
+  ]
+}

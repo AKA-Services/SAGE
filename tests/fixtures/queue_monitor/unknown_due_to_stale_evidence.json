@@ -1,0 +1,71 @@
+{
+  "description": "Synthetic fixture: a run reports idle but its only evidence is older than the one-hour staleness threshold on every check. Fail-closed must report unknown, never idle, each time; the repeated identical exception is deduplicated after the first check.",
+  "checks": [
+    {
+      "schema": "sage.queue-monitor.status-check.v1",
+      "checked_at": "2026-01-08T12:00:00+00:00",
+      "snapshots": [
+        {
+          "schema": "sage.queue-monitor.run-snapshot.v1",
+          "run_id": "fixture-run-4",
+          "session_id": "fixture-session-4",
+          "harness": "codex-cli",
+          "model": "gpt-5.3",
+          "provider": "openai",
+          "worktree": "/fixture/worktrees/fixture-run-4",
+          "state": "idle",
+          "last_evidence_kind": "commit",
+          "last_evidence_ref": "fixture-commit-stale-1",
+          "last_evidence_at": "2026-01-08T08:00:00+00:00",
+          "execution_limit": "unknown",
+          "tokens_used": "unknown",
+          "budget_remaining": "unknown"
+        }
+      ]
+    },
+    {
+      "schema": "sage.queue-monitor.status-check.v1",
+      "checked_at": "2026-01-08T12:30:00+00:00",
+      "snapshots": [
+        {
+          "schema": "sage.queue-monitor.run-snapshot.v1",
+          "run_id": "fixture-run-4",
+          "session_id": "fixture-session-4",
+          "harness": "codex-cli",
+          "model": "gpt-5.3",
+          "provider": "openai",
+          "worktree": "/fixture/worktrees/fixture-run-4",
+          "state": "idle",
+          "last_evidence_kind": "commit",
+          "last_evidence_ref": "fixture-commit-stale-1",
+          "last_evidence_at": "2026-01-08T08:00:00+00:00",
+          "execution_limit": "unknown",
+          "tokens_used": "unknown",
+          "budget_remaining": "unknown"
+        }
+      ]
+    },
+    {
+      "schema": "sage.queue-monitor.status-check.v1",
+      "checked_at": "2026-01-08T13:00:00+00:00",
+      "snapshots": [
+        {
+          "schema": "sage.queue-monitor.run-snapshot.v1",
+          "run_id": "fixture-run-4",
+          "session_id": "fixture-session-4",
+          "harness": "codex-cli",
+          "model": "gpt-5.3",
+          "provider": "openai",
+          "worktree": "/fixture/worktrees/fixture-run-4",
+          "state": "idle",
+          "last_evidence_kind": "commit",
+          "last_evidence_ref": "fixture-commit-stale-1",
+          "last_evidence_at": "2026-01-08T08:00:00+00:00",
+          "execution_limit": "unknown",
+          "tokens_used": "unknown",
+          "budget_remaining": "unknown"
+        }
+      ]
+    }
+  ]
+}

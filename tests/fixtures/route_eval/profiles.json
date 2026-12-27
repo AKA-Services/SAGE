@@ -1,0 +1,81 @@
+{
+  "schema": "sage.route-eval.profile-set.v1",
+  "profiles": [
+    {
+      "schema": "sage.route-eval.profile.v1",
+      "profile_id": "route-skill",
+      "harness": "local-skill",
+      "model": "none",
+      "provider": "local",
+      "exact_revision": "skill-1.0.0",
+      "alias_uncertainty": false,
+      "skill_digests": ["75a133ea30cd12858f204b054be4611077682cc26fe0c9a10ea8abe59ead9223"],
+      "tool_permissions": ["hash-local"],
+      "budget_profile": {
+        "max_elapsed_ms": 1000,
+        "max_retries": 0,
+        "max_rework": 0,
+        "max_interventions": 0,
+        "max_cost_usd": 0.0,
+        "max_tokens": 0
+      }
+    },
+    {
+      "schema": "sage.route-eval.profile.v1",
+      "profile_id": "route-cheap",
+      "harness": "hosted-loop",
+      "model": "cheap-alias",
+      "provider": "fixture-host",
+      "exact_revision": null,
+      "alias_uncertainty": true,
+      "skill_digests": ["75a133ea30cd12858f204b054be4611077682cc26fe0c9a10ea8abe59ead9223"],
+      "tool_permissions": ["hash-local"],
+      "budget_profile": {
+        "max_elapsed_ms": 2000,
+        "max_retries": 1,
+        "max_rework": 1,
+        "max_interventions": 1,
+        "max_cost_usd": "unknown",
+        "max_tokens": "unknown"
+      }
+    },
+    {
+      "schema": "sage.route-eval.profile.v1",
+      "profile_id": "route-mid",
+      "harness": "hosted-loop",
+      "model": "mid-snapshot",
+      "provider": "fixture-host",
+      "exact_revision": "mid-2026-12-01",
+      "alias_uncertainty": false,
+      "skill_digests": ["75a133ea30cd12858f204b054be4611077682cc26fe0c9a10ea8abe59ead9223"],
+      "tool_permissions": ["hash-local"],
+      "budget_profile": {
+        "max_elapsed_ms": 4000,
+        "max_retries": 1,
+        "max_rework": 1,
+        "max_interventions": 1,
+        "max_cost_usd": 0.05,
+        "max_tokens": 4000
+      }
+    },
+    {
+      "schema": "sage.route-eval.profile.v1",
+      "profile_id": "route-strong",
+      "harness": "hosted-loop",
+      "model": "strong-snapshot",
+      "provider": "fixture-host",
+      "exact_revision": "strong-2026-12-01",
+      "alias_uncertainty": false,
+      "skill_digests": ["75a133ea30cd12858f204b054be4611077682cc26fe0c9a10ea8abe59ead9223"],
+      "tool_permissions": ["hash-local"],
+      "budget_profile": {
+        "max_elapsed_ms": 8000,
+        "max_retries": 2,
+        "max_rework": 1,
+        "max_interventions": 1,
+        "max_cost_usd": 0.25,
+        "max_tokens": 8000
+      }
+    }
+  ]
+}

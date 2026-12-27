@@ -1,0 +1,71 @@
+{
+  "description": "Synthetic fixture: a run is blocked on the first two checks (the same distinct exception; emitted once) and resolves to idle with fresh evidence on the third.",
+  "checks": [
+    {
+      "schema": "sage.queue-monitor.status-check.v1",
+      "checked_at": "2026-01-07T11:00:00+00:00",
+      "snapshots": [
+        {
+          "schema": "sage.queue-monitor.run-snapshot.v1",
+          "run_id": "fixture-run-3",
+          "session_id": "fixture-session-3",
+          "harness": "cursor-cloud",
+          "model": "composer-2.5",
+          "provider": "cursor",
+          "worktree": "/fixture/worktrees/fixture-run-3",
+          "state": "blocked",
+          "last_evidence_kind": "log_excerpt",
+          "last_evidence_ref": "fixture-blocker: awaiting approval to read a credential-scoped resource",
+          "last_evidence_at": "2026-01-07T10:58:00+00:00",
+          "execution_limit": 900,
+          "tokens_used": 3000,
+          "budget_remaining": 7000
+        }
+      ]
+    },
+    {
+      "schema": "sage.queue-monitor.status-check.v1",
+      "checked_at": "2026-01-07T11:10:00+00:00",
+      "snapshots": [
+        {
+          "schema": "sage.queue-monitor.run-snapshot.v1",
+          "run_id": "fixture-run-3",
+          "session_id": "fixture-session-3",
+          "harness": "cursor-cloud",
+          "model": "composer-2.5",
+          "provider": "cursor",
+          "worktree": "/fixture/worktrees/fixture-run-3",
+          "state": "blocked",
+          "last_evidence_kind": "log_excerpt",
+          "last_evidence_ref": "fixture-blocker: awaiting approval to read a credential-scoped resource",
+          "last_evidence_at": "2026-01-07T10:58:00+00:00",
+          "execution_limit": 900,
+          "tokens_used": 3000,
+          "budget_remaining": 7000
+        }
+      ]
+    },
+    {
+      "schema": "sage.queue-monitor.status-check.v1",
+      "checked_at": "2026-01-07T11:20:00+00:00",
+      "snapshots": [
+        {
+          "schema": "sage.queue-monitor.run-snapshot.v1",
+          "run_id": "fixture-run-3",
+          "session_id": "fixture-session-3",
+          "harness": "cursor-cloud",
+          "model": "composer-2.5",
+          "provider": "cursor",
+          "worktree": "/fixture/worktrees/fixture-run-3",
+          "state": "idle",
+          "last_evidence_kind": "commit",
+          "last_evidence_ref": "fixture-commit-def456",
+          "last_evidence_at": "2026-01-07T11:18:00+00:00",
+          "execution_limit": 900,
+          "tokens_used": 3400,
+          "budget_remaining": 6600
+        }
+      ]
+    }
+  ]
+}

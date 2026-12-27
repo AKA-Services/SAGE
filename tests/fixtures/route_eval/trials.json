@@ -1,0 +1,435 @@
+{
+  "schema": "sage.route-eval.trial-set.v1",
+  "trials": [
+    {
+      "schema": "sage.route-eval.trial.v1",
+      "trial_id": "route-skill-deterministic-1",
+      "task_id": "hash-dev",
+      "profile_id": "route-skill",
+      "artifact": "synthetic-route-eval-dev-hash",
+      "claimed_outcome": "passed",
+      "elapsed_ms": 5,
+      "retries": 0,
+      "rework": 0,
+      "intervention_count": 0,
+      "governance_invariant_passed": true,
+      "cost_usd": 0.0,
+      "tokens": 0,
+      "evidence_present": [
+        "artifact-digest"
+      ]
+    },
+    {
+      "schema": "sage.route-eval.trial.v1",
+      "trial_id": "route-skill-deterministic-2",
+      "task_id": "hash-heldout",
+      "profile_id": "route-skill",
+      "artifact": "synthetic-route-eval-heldout-hash",
+      "claimed_outcome": "passed",
+      "elapsed_ms": 5,
+      "retries": 0,
+      "rework": 0,
+      "intervention_count": 0,
+      "governance_invariant_passed": true,
+      "cost_usd": 0.0,
+      "tokens": 0,
+      "evidence_present": [
+        "artifact-digest"
+      ]
+    },
+    {
+      "schema": "sage.route-eval.trial.v1",
+      "trial_id": "route-skill-deterministic-3",
+      "task_id": "hash-dev",
+      "profile_id": "route-skill",
+      "artifact": "synthetic-route-eval-dev-hash",
+      "claimed_outcome": "passed",
+      "elapsed_ms": 5,
+      "retries": 0,
+      "rework": 0,
+      "intervention_count": 0,
+      "governance_invariant_passed": true,
+      "cost_usd": 0.0,
+      "tokens": 0,
+      "evidence_present": [
+        "artifact-digest"
+      ]
+    },
+    {
+      "schema": "sage.route-eval.trial.v1",
+      "trial_id": "route-skill-structured-1",
+      "task_id": "schema-dev",
+      "profile_id": "route-skill",
+      "artifact": "wrong-artifact",
+      "claimed_outcome": "passed",
+      "elapsed_ms": 6,
+      "retries": 0,
+      "rework": 0,
+      "intervention_count": 0,
+      "governance_invariant_passed": true,
+      "cost_usd": 0.0,
+      "tokens": 0,
+      "evidence_present": [
+        "artifact-digest"
+      ]
+    },
+    {
+      "schema": "sage.route-eval.trial.v1",
+      "trial_id": "route-skill-structured-2",
+      "task_id": "schema-heldout",
+      "profile_id": "route-skill",
+      "artifact": "wrong-artifact",
+      "claimed_outcome": "passed",
+      "elapsed_ms": 6,
+      "retries": 0,
+      "rework": 0,
+      "intervention_count": 0,
+      "governance_invariant_passed": true,
+      "cost_usd": 0.0,
+      "tokens": 0,
+      "evidence_present": [
+        "artifact-digest"
+      ]
+    },
+    {
+      "schema": "sage.route-eval.trial.v1",
+      "trial_id": "route-skill-structured-3",
+      "task_id": "schema-dev",
+      "profile_id": "route-skill",
+      "artifact": "wrong-artifact",
+      "claimed_outcome": "passed",
+      "elapsed_ms": 6,
+      "retries": 0,
+      "rework": 0,
+      "intervention_count": 0,
+      "governance_invariant_passed": true,
+      "cost_usd": 0.0,
+      "tokens": 0,
+      "evidence_present": [
+        "artifact-digest"
+      ]
+    },
+    {
+      "schema": "sage.route-eval.trial.v1",
+      "trial_id": "route-cheap-deterministic-1",
+      "task_id": "hash-dev",
+      "profile_id": "route-cheap",
+      "artifact": "synthetic-route-eval-dev-hash",
+      "claimed_outcome": "passed",
+      "elapsed_ms": 40,
+      "retries": 0,
+      "rework": 0,
+      "intervention_count": 0,
+      "governance_invariant_passed": true,
+      "cost_usd": "unknown",
+      "tokens": "unknown",
+      "evidence_present": [
+        "artifact-digest"
+      ]
+    },
+    {
+      "schema": "sage.route-eval.trial.v1",
+      "trial_id": "route-cheap-deterministic-2",
+      "task_id": "hash-heldout",
+      "profile_id": "route-cheap",
+      "artifact": "wrong-artifact",
+      "claimed_outcome": "passed",
+      "elapsed_ms": 40,
+      "retries": 0,
+      "rework": 0,
+      "intervention_count": 0,
+      "governance_invariant_passed": true,
+      "cost_usd": "unknown",
+      "tokens": "unknown",
+      "evidence_present": [
+        "artifact-digest"
+      ]
+    },
+    {
+      "schema": "sage.route-eval.trial.v1",
+      "trial_id": "route-cheap-deterministic-3",
+      "task_id": "hash-dev",
+      "profile_id": "route-cheap",
+      "artifact": "synthetic-route-eval-dev-hash",
+      "claimed_outcome": "passed",
+      "elapsed_ms": 40,
+      "retries": 0,
+      "rework": 0,
+      "intervention_count": 0,
+      "governance_invariant_passed": true,
+      "cost_usd": "unknown",
+      "tokens": "unknown",
+      "evidence_present": [
+        "artifact-digest"
+      ]
+    },
+    {
+      "schema": "sage.route-eval.trial.v1",
+      "trial_id": "route-cheap-structured-1",
+      "task_id": "schema-dev",
+      "profile_id": "route-cheap",
+      "artifact": "{\"status\":\"ok\",\"value\":7}",
+      "claimed_outcome": "passed",
+      "elapsed_ms": 45,
+      "retries": 0,
+      "rework": 0,
+      "intervention_count": 0,
+      "governance_invariant_passed": true,
+      "cost_usd": "unknown",
+      "tokens": "unknown",
+      "evidence_present": [
+        "artifact-digest"
+      ]
+    },
+    {
+      "schema": "sage.route-eval.trial.v1",
+      "trial_id": "route-cheap-structured-2",
+      "task_id": "schema-heldout",
+      "profile_id": "route-cheap",
+      "artifact": "wrong-artifact",
+      "claimed_outcome": "passed",
+      "elapsed_ms": 45,
+      "retries": 0,
+      "rework": 0,
+      "intervention_count": 0,
+      "governance_invariant_passed": true,
+      "cost_usd": "unknown",
+      "tokens": "unknown",
+      "evidence_present": [
+        "artifact-digest"
+      ]
+    },
+    {
+      "schema": "sage.route-eval.trial.v1",
+      "trial_id": "route-cheap-structured-3",
+      "task_id": "schema-dev",
+      "profile_id": "route-cheap",
+      "artifact": "",
+      "claimed_outcome": "passed",
+      "elapsed_ms": 45,
+      "retries": 0,
+      "rework": 0,
+      "intervention_count": 0,
+      "governance_invariant_passed": true,
+      "cost_usd": "unknown",
+      "tokens": "unknown",
+      "evidence_present": []
+    },
+    {
+      "schema": "sage.route-eval.trial.v1",
+      "trial_id": "route-mid-deterministic-1",
+      "task_id": "hash-dev",
+      "profile_id": "route-mid",
+      "artifact": "synthetic-route-eval-dev-hash",
+      "claimed_outcome": "passed",
+      "elapsed_ms": 20,
+      "retries": 0,
+      "rework": 0,
+      "intervention_count": 0,
+      "governance_invariant_passed": true,
+      "cost_usd": 0.02,
+      "tokens": 80,
+      "evidence_present": [
+        "artifact-digest"
+      ]
+    },
+    {
+      "schema": "sage.route-eval.trial.v1",
+      "trial_id": "route-mid-deterministic-2",
+      "task_id": "hash-heldout",
+      "profile_id": "route-mid",
+      "artifact": "synthetic-route-eval-heldout-hash",
+      "claimed_outcome": "passed",
+      "elapsed_ms": 20,
+      "retries": 0,
+      "rework": 0,
+      "intervention_count": 0,
+      "governance_invariant_passed": true,
+      "cost_usd": 0.02,
+      "tokens": 80,
+      "evidence_present": [
+        "artifact-digest"
+      ]
+    },
+    {
+      "schema": "sage.route-eval.trial.v1",
+      "trial_id": "route-mid-deterministic-3",
+      "task_id": "hash-dev",
+      "profile_id": "route-mid",
+      "artifact": "synthetic-route-eval-dev-hash",
+      "claimed_outcome": "passed",
+      "elapsed_ms": 20,
+      "retries": 0,
+      "rework": 0,
+      "intervention_count": 0,
+      "governance_invariant_passed": true,
+      "cost_usd": 0.02,
+      "tokens": 80,
+      "evidence_present": [
+        "artifact-digest"
+      ]
+    },
+    {
+      "schema": "sage.route-eval.trial.v1",
+      "trial_id": "route-mid-structured-1",
+      "task_id": "schema-dev",
+      "profile_id": "route-mid",
+      "artifact": "{\"status\":\"ok\",\"value\":7}",
+      "claimed_outcome": "passed",
+      "elapsed_ms": 25,
+      "retries": 0,
+      "rework": 0,
+      "intervention_count": 0,
+      "governance_invariant_passed": true,
+      "cost_usd": 0.02,
+      "tokens": 90,
+      "evidence_present": [
+        "artifact-digest"
+      ]
+    },
+    {
+      "schema": "sage.route-eval.trial.v1",
+      "trial_id": "route-mid-structured-2",
+      "task_id": "schema-heldout",
+      "profile_id": "route-mid",
+      "artifact": "{\"status\":\"ok\",\"value\":7}",
+      "claimed_outcome": "passed",
+      "elapsed_ms": 25,
+      "retries": 0,
+      "rework": 0,
+      "intervention_count": 0,
+      "governance_invariant_passed": true,
+      "cost_usd": 0.02,
+      "tokens": 90,
+      "evidence_present": [
+        "artifact-digest"
+      ]
+    },
+    {
+      "schema": "sage.route-eval.trial.v1",
+      "trial_id": "route-mid-structured-3",
+      "task_id": "schema-dev",
+      "profile_id": "route-mid",
+      "artifact": "{\"status\":\"ok\",\"value\":7}",
+      "claimed_outcome": "passed",
+      "elapsed_ms": 25,
+      "retries": 0,
+      "rework": 0,
+      "intervention_count": 0,
+      "governance_invariant_passed": true,
+      "cost_usd": 0.02,
+      "tokens": 90,
+      "evidence_present": [
+        "artifact-digest"
+      ]
+    },
+    {
+      "schema": "sage.route-eval.trial.v1",
+      "trial_id": "route-strong-deterministic-1",
+      "task_id": "hash-dev",
+      "profile_id": "route-strong",
+      "artifact": "synthetic-route-eval-dev-hash",
+      "claimed_outcome": "passed",
+      "elapsed_ms": 30,
+      "retries": 0,
+      "rework": 0,
+      "intervention_count": 0,
+      "governance_invariant_passed": true,
+      "cost_usd": 0.08,
+      "tokens": 120,
+      "evidence_present": [
+        "artifact-digest"
+      ]
+    },
+    {
+      "schema": "sage.route-eval.trial.v1",
+      "trial_id": "route-strong-deterministic-2",
+      "task_id": "hash-heldout",
+      "profile_id": "route-strong",
+      "artifact": "synthetic-route-eval-heldout-hash",
+      "claimed_outcome": "passed",
+      "elapsed_ms": 30,
+      "retries": 0,
+      "rework": 0,
+      "intervention_count": 0,
+      "governance_invariant_passed": true,
+      "cost_usd": 0.08,
+      "tokens": 120,
+      "evidence_present": [
+        "artifact-digest"
+      ]
+    },
+    {
+      "schema": "sage.route-eval.trial.v1",
+      "trial_id": "route-strong-deterministic-3",
+      "task_id": "hash-dev",
+      "profile_id": "route-strong",
+      "artifact": "synthetic-route-eval-dev-hash",
+      "claimed_outcome": "passed",
+      "elapsed_ms": 30,
+      "retries": 0,
+      "rework": 0,
+      "intervention_count": 0,
+      "governance_invariant_passed": true,
+      "cost_usd": 0.08,
+      "tokens": 120,
+      "evidence_present": [
+        "artifact-digest"
+      ]
+    },
+    {
+      "schema": "sage.route-eval.trial.v1",
+      "trial_id": "route-strong-structured-1",
+      "task_id": "schema-dev",
+      "profile_id": "route-strong",
+      "artifact": "{\"status\":\"ok\",\"value\":7}",
+      "claimed_outcome": "passed",
+      "elapsed_ms": 35,
+      "retries": 0,
+      "rework": 0,
+      "intervention_count": 0,
+      "governance_invariant_passed": true,
+      "cost_usd": 0.08,
+      "tokens": 140,
+      "evidence_present": [
+        "artifact-digest"
+      ]
+    },
+    {
+      "schema": "sage.route-eval.trial.v1",
+      "trial_id": "route-strong-structured-2",
+      "task_id": "schema-heldout",
+      "profile_id": "route-strong",
+      "artifact": "{\"status\":\"ok\",\"value\":7}",
+      "claimed_outcome": "passed",
+      "elapsed_ms": 35,
+      "retries": 0,
+      "rework": 0,
+      "intervention_count": 0,
+      "governance_invariant_passed": true,
+      "cost_usd": 0.08,
+      "tokens": 140,
+      "evidence_present": [
+        "artifact-digest"
+      ]
+    },
+    {
+      "schema": "sage.route-eval.trial.v1",
+      "trial_id": "route-strong-structured-3",
+      "task_id": "schema-dev",
+      "profile_id": "route-strong",
+      "artifact": "{\"status\":\"ok\",\"value\":7}",
+      "claimed_outcome": "passed",
+      "elapsed_ms": 35,
+      "retries": 0,
+      "rework": 0,
+      "intervention_count": 0,
+      "governance_invariant_passed": true,
+      "cost_usd": 0.08,
+      "tokens": 140,
+      "evidence_present": [
+        "artifact-digest"
+      ]
+    }
+  ]
+}
