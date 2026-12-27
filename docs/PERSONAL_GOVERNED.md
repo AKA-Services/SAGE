@@ -92,6 +92,8 @@ SAGE accepts completion only when the governed receipt still verifies, the obser
 
 The operator ledger pins each observed session and call to one governed action. Reimporting the same normalized observation is idempotent. A second distinct observation for the same binding records a conflict and blocks acceptance. Inspection reconstructs the evidence receipt from the governed result and the ordered, hash-checked evidence records. The stored import time makes replay stable across restarts. These records assess completion separately from the existing Allow, Ask and Deny decisions. The importer reads the bounded JSON file and makes no provider calls.
 
+The SYNTHETIC three-session visibility prototype for non-Codex harnesses is documented in [PERSONAL_GAGE_VISIBILITY.md](PERSONAL_GAGE_VISIBILITY.md). It uses Gage-shaped fixture projections only and does not widen this 0.8.0 Codex envelope.
+
 ## T3 interfaces and ownership
 
 | Surface | Reusable T3 interface | SAGE responsibility |
