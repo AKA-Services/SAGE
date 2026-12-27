@@ -1,0 +1,71 @@
+{
+  "description": "Synthetic fixture: one run reports idle with fresh commit evidence on three successive manual checks. Every check must stay quiet.",
+  "checks": [
+    {
+      "schema": "sage.queue-monitor.status-check.v1",
+      "checked_at": "2026-01-05T09:00:00+00:00",
+      "snapshots": [
+        {
+          "schema": "sage.queue-monitor.run-snapshot.v1",
+          "run_id": "fixture-run-1",
+          "session_id": "fixture-session-1",
+          "harness": "codex-cli",
+          "model": "grok-4.6",
+          "provider": "xai",
+          "worktree": "/fixture/worktrees/fixture-run-1",
+          "state": "idle",
+          "last_evidence_kind": "commit",
+          "last_evidence_ref": "fixture-commit-abc123",
+          "last_evidence_at": "2026-01-05T08:50:00+00:00",
+          "execution_limit": 1800,
+          "tokens_used": 12000,
+          "budget_remaining": 88000
+        }
+      ]
+    },
+    {
+      "schema": "sage.queue-monitor.status-check.v1",
+      "checked_at": "2026-01-05T09:15:00+00:00",
+      "snapshots": [
+        {
+          "schema": "sage.queue-monitor.run-snapshot.v1",
+          "run_id": "fixture-run-1",
+          "session_id": "fixture-session-1",
+          "harness": "codex-cli",
+          "model": "grok-4.6",
+          "provider": "xai",
+          "worktree": "/fixture/worktrees/fixture-run-1",
+          "state": "idle",
+          "last_evidence_kind": "commit",
+          "last_evidence_ref": "fixture-commit-abc123",
+          "last_evidence_at": "2026-01-05T08:50:00+00:00",
+          "execution_limit": 1800,
+          "tokens_used": 12000,
+          "budget_remaining": 88000
+        }
+      ]
+    },
+    {
+      "schema": "sage.queue-monitor.status-check.v1",
+      "checked_at": "2026-01-05T09:30:00+00:00",
+      "snapshots": [
+        {
+          "schema": "sage.queue-monitor.run-snapshot.v1",
+          "run_id": "fixture-run-1",
+          "session_id": "fixture-session-1",
+          "harness": "codex-cli",
+          "model": "grok-4.6",
+          "provider": "xai",
+          "worktree": "/fixture/worktrees/fixture-run-1",
+          "state": "idle",
+          "last_evidence_kind": "pull_request",
+          "last_evidence_ref": "fixture-pr-42",
+          "last_evidence_at": "2026-01-05T09:25:00+00:00",
+          "execution_limit": 1800,
+          "tokens_used": 13500,
+          "budget_remaining": 86500
+        }
+      ]
+    }
+  ]
+}
