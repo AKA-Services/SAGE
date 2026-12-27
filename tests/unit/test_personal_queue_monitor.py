@@ -274,6 +274,74 @@ def test_reported_unknown_stays_unknown_with_a_reason():
     assert evaluation.reason
 
 
+def test_max_length_blocked_evidence_ref_never_crashes_classify():
+    """Loop 1/2 regression: a valid 2048-char last_evidence_ref must never raise ValidationError.
+
+    RunSnapshot.last_evidence_ref (Reference) allows up to 2048 chars, but
+    RunEvaluation.reason and Alert.reason are both bounded to 512. Every
+    valid snapshot must still classify successfully.
+    """
+    now = datetime.now(UTC)
+    max_length_ref = "fixture-blocker: " + ("x" * (2048 - len("fixture-blocker: ")))
+    assert len(max_length_ref) == 2048
+
+    blocked = snapshot(
+        state="blocked",
+        last_evidence_kind="log_excerpt",
+        last_evidence_ref=max_length_ref,
+        last_evidence_at=now.isoformat(),
+    )
+    evaluation = classify(blocked, now)
+
+    assert evaluation.effective_state is RunState.BLOCKED
+    assert evaluation.reason is not None
+    assert len(evaluation.reason) <= queue_monitor.MAX_REASON_LENGTH
+    assert evaluation.reason.startswith("fixture-blocker: ")
+    assert "truncated sha256:" in evaluation.reason
+
+
+def test_max_length_blocked_evidence_ref_through_evaluate_checks_dedupes_and_stays_read_only():
+    """Loop 1/2 regression, end to end through evaluate_checks(): no crash, correct dedup, zero launches."""
+    now = datetime.now(UTC)
+    max_length_ref = "x" * 2048
+    repeated = snapshot(
+        state="blocked",
+        last_evidence_kind="log_excerpt",
+        last_evidence_ref=max_length_ref,
+        last_evidence_at=now.isoformat(),
+    )
+    # A distinct long ref that shares every character but the last with `repeated`: truncating
+    # without a content hash would silently collide these into the same dedup signature.
+    distinct_long_ref = ("x" * 2047) + "y"
+    distinct = snapshot(
+        run_id="fixture-run-distinct",
+        session_id="fixture-session-distinct",
+        state="blocked",
+        last_evidence_kind="log_excerpt",
+        last_evidence_ref=distinct_long_ref,
+        last_evidence_at=now.isoformat(),
+    )
+
+    first_check = status_check(now, (repeated, distinct))
+    second_check = status_check(now, (repeated, distinct))  # identical observations again
+    first_result, second_result = evaluate_checks((first_check, second_check))
+
+    assert first_result.emit_alert is True
+    assert len(first_result.alerts) == 2
+    for alert in first_result.alerts:
+        assert len(alert.reason) <= queue_monitor.MAX_REASON_LENGTH
+    reasons = {alert.reason for alert in first_result.alerts}
+    assert len(reasons) == 2  # the two long, near-identical refs must not collide
+
+    # Identical observations repeated on the next check: deterministic dedup, no re-alert.
+    assert second_result.emit_alert is False
+    assert second_result.alerts == ()
+
+    for result in (first_result, second_result):
+        assert result.launched_workers == 0
+        assert result.interrupted_workers == 0
+
+
 # --- evaluate_checks(): the sequential manual status-check evaluator ---
 
 

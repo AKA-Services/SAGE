@@ -19,6 +19,7 @@ reclassified as ``unknown`` — never trusted as a quiet success. A chat-summary
 completion claim never counts as durable evidence, by construction.
 """
 
+import hashlib
 from datetime import datetime, timedelta
 from enum import StrEnum
 from typing import Annotated, Literal
@@ -32,6 +33,12 @@ NonNegativeCount = Annotated[int, Field(ge=0)]
 BudgetValue = NonNegativeCount | Literal["unknown"]
 
 DEFAULT_STALE_AFTER = timedelta(hours=1)
+
+# RunEvaluation.reason and Alert.reason are both bounded to this length. last_evidence_ref
+# is bounded to 2048 chars (Reference), so a reported-blocked reason built from it must be
+# bounded deterministically rather than left to overflow those fields at classification time.
+MAX_REASON_LENGTH = 512
+_TRUNCATION_DIGEST_LENGTH = 16
 
 
 class Contract(BaseModel):
@@ -166,6 +173,25 @@ class CheckResult(Contract):
         return self
 
 
+def _bounded_reason(text: str, *, limit: int = MAX_REASON_LENGTH) -> str:
+    """Bound ``text`` to ``limit`` characters without ever raising.
+
+    A reason built from an observed field (such as ``last_evidence_ref``,
+    bounded to 2048 chars) must still fit in the 512-char ``reason`` fields
+    it is classified into. Short text passes through unchanged. Text over
+    the limit is truncated with a deterministic marker carrying a content
+    hash of the full original text, so two distinct long references that
+    happen to share a long common prefix are never deduplicated as the same
+    exception: their hashes, and so their bounded reasons, still differ.
+    """
+    if len(text) <= limit:
+        return text
+    digest = hashlib.sha256(text.encode("utf-8")).hexdigest()[:_TRUNCATION_DIGEST_LENGTH]
+    marker = f"…[truncated sha256:{digest}]"
+    prefix_length = max(limit - len(marker), 0)
+    return text[:prefix_length] + marker
+
+
 def _evidence_is_durable(
     snapshot: RunSnapshot, checked_at: datetime, stale_after: timedelta
 ) -> tuple[bool, str | None]:
@@ -206,7 +232,11 @@ def classify(
             reason=non_durable_reason,
         )
     if reported is RunState.BLOCKED:
-        reason = snapshot.last_evidence_ref if snapshot.last_evidence_ref else "blocked with no recorded evidence"
+        reason = (
+            _bounded_reason(snapshot.last_evidence_ref)
+            if snapshot.last_evidence_ref
+            else "blocked with no recorded evidence"
+        )
         return RunEvaluation(
             **common, reported_state=reported, effective_state=RunState.BLOCKED, fail_closed=False, reason=reason
         )
