@@ -1,0 +1,41 @@
+{
+  "schema": "sage.route-eval.task-set.v1",
+  "tasks": [
+    {
+      "schema": "sage.route-eval.task.v1",
+      "task_id": "hash-dev",
+      "domain": "deterministic",
+      "split": "dev",
+      "criteria": ["artifact-sha256"],
+      "evidence_requirements": ["artifact-digest"],
+      "input_text": "synthetic-route-eval-dev-hash"
+    },
+    {
+      "schema": "sage.route-eval.task.v1",
+      "task_id": "hash-heldout",
+      "domain": "deterministic",
+      "split": "held_out",
+      "criteria": ["artifact-sha256"],
+      "evidence_requirements": ["artifact-digest"],
+      "input_text": "synthetic-route-eval-heldout-hash"
+    },
+    {
+      "schema": "sage.route-eval.task.v1",
+      "task_id": "schema-dev",
+      "domain": "structured",
+      "split": "dev",
+      "criteria": ["artifact-sha256"],
+      "evidence_requirements": ["artifact-digest"],
+      "input_text": "synthetic-route-eval-schema-ok"
+    },
+    {
+      "schema": "sage.route-eval.task.v1",
+      "task_id": "schema-heldout",
+      "domain": "structured",
+      "split": "held_out",
+      "criteria": ["artifact-sha256"],
+      "evidence_requirements": ["artifact-digest"],
+      "input_text": "synthetic-route-eval-schema-ok"
+    }
+  ]
+}
