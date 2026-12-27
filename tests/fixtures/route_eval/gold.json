@@ -1,0 +1,21 @@
+{
+  "schema": "sage.route-eval.gold.v1",
+  "answers": [
+    {
+      "task_id": "hash-dev",
+      "expected_sha256": "7ac7855146cf9dc03e04a04bce8a2f3f22234e82a5b251a61a7ffcfa3d5af387"
+    },
+    {
+      "task_id": "hash-heldout",
+      "expected_sha256": "b198da573a5d144701a88343ce43b2dc8c762a73dfa2fe225e8bb4c28ce6175b"
+    },
+    {
+      "task_id": "schema-dev",
+      "expected_sha256": "79560680b8a2be382aefa4bf5a2bb98dbe99ee2f966fdd2c66fc5dd2f0daa4b2"
+    },
+    {
+      "task_id": "schema-heldout",
+      "expected_sha256": "79560680b8a2be382aefa4bf5a2bb98dbe99ee2f966fdd2c66fc5dd2f0daa4b2"
+    }
+  ]
+}
